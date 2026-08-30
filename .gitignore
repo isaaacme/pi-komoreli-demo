@@ -1,0 +1,16 @@
+# Local working notes and generated metadata (not public website assets).
+/index.json
+/pi_free_models_summary.md
+/py3models.md
+
+# Local reference screenshots; keep normal website PNG images trackable.
+/Screenshot*.png
+/screenshot*.png
+
+# Local agent state, credentials, dependencies, and operating-system files.
+/.pi/
+.env
+.env.*
+node_modules/
+.DS_Store
+*.log

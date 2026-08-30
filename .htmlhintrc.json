@@ -1,0 +1,14 @@
+{
+  "htmlhint": {
+    "tagname-lowercase": true,
+    "attr-lowercase": true,
+    "attr-no-duplicate": true,
+    "title-required": true,
+    "doctype-required": true,
+    "head-enclosure-required": true,
+    "html-enclosure-required": true,
+    "img-alt-required": false,
+    "label-required": false,
+    "input-requires-type-attribute": false
+  }
+}
