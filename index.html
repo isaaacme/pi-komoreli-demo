@@ -11,9 +11,8 @@
 </head>
 <body>
 
-<!-- Navigation -->
 <nav aria-label="Primary navigation">
-  <div class="nav-inner container">
+  <div class="container nav-inner">
     <a href="#" class="logo"><span class="logo-mark"></span>Komoreli</a>
     <button class="nav-toggle" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
       <span class="hamburger"></span>
@@ -26,21 +25,18 @@
   </div>
 </nav>
 
-<!-- Hero -->
 <section class="hero" id="home">
   <img src="hero.jpg" alt="" class="hero-bg-img" aria-hidden="true">
-  <div class="hero-radial-glow"></div>
-  <div class="container hero-content">
-    <p class="eyebrow animate">Daily mindfulness · artful stillness</p>
+  <div class="hero-overlay"></div>
+  <div class="hero-content container">
+    <p class="hero-eyebrow animate">Daily mindfulness · artful stillness</p>
     <h1 class="animate delay-1">Stillness is not <em>absence</em> of noise</h1>
     <p class="hero-sub animate delay-2">A monthly subscription drawing from Japanese tea ceremony traditions and Scandinavian contemplative practices.</p>
     <div class="hero-divider animate delay-3"></div>
-    <a href="#join" class="btn-primary animate delay-3">Begin the Practice <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-    <div class="scroll-hint animate delay-4"><span>Scroll to explore</span><div class="scroll-line"></div></div>
+    <a href="#join" class="btn-primary animate delay-3">Begin the Practice</a>
   </div>
 </section>
 
-<!-- About -->
 <section class="about" id="about">
   <div class="container">
     <div class="about-intro animate">
@@ -67,7 +63,6 @@
   </div>
 </section>
 
-<!-- Manifesto -->
 <section class="manifesto">
   <div class="container">
     <blockquote class="manifesto-quote animate">"In the space between breaths, everything clarifies."</blockquote>
@@ -75,11 +70,10 @@
   </div>
 </section>
 
-<!-- Receive -->
 <section class="receive" id="receive">
   <div class="container">
     <p class="eyebrow animate">Each Month</p>
-    <h2 class="animate delay-1" style="color:var(--sand);">What arrives</h2>
+    <h2 class="animate delay-1">What arrives</h2>
     <div class="receive-grid">
       <div class="receive-item animate delay-1">
         <span class="receive-number">01</span>
@@ -100,7 +94,6 @@
   </div>
 </section>
 
-<!-- Membership -->
 <section class="membership" id="join">
   <div class="container">
     <p class="eyebrow animate">Subscribe</p>
@@ -120,7 +113,6 @@
   </div>
 </section>
 
-<!-- Footer -->
 <footer>
   <div class="container">
     <p class="footer-brand">Komoreli · Artful Stillness</p>
@@ -135,7 +127,6 @@
 
 <script src="//unpkg.com/isotope-layout@3/dist/Isotope.pkgd.min.js"></script>
 <script>
-  // Mobile menu toggle
   document.querySelector('.nav-toggle')?.addEventListener('click', () => {
     const nav = document.getElementById('mobile-menu');
     const toggle = document.querySelector('.nav-toggle');
@@ -144,34 +135,19 @@
     toggle.classList.toggle('active', !expanded);
     toggle.setAttribute('aria-expanded', String(!expanded));
   });
-
-  // Form handler
   document.getElementById('joinForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const btn = this.querySelector('button');
     const success = document.getElementById('formSuccess');
     btn.textContent = 'Joining...';
-    setTimeout(() => {
-      btn.textContent = 'Join the Circle';
-      success.style.display = 'block';
-      this.reset();
-    }, 800);
+    setTimeout(() => { btn.textContent = 'Join the Circle'; success.style.display = 'block'; this.reset(); }, 800);
   });
-
-  // Scroll observer for animations
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.animationPlayState = 'running';
-        observer.unobserve(entry.target);
-      }
+      if (entry.isIntersecting) { entry.target.style.animationPlayState = 'running'; observer.unobserve(entry.target); }
     });
   }, { threshold: 0.15 });
-
-  document.querySelectorAll('.animate').forEach(el => {
-    el.style.animationPlayState = 'paused';
-    observer.observe(el);
-  });
+  document.querySelectorAll('.animate').forEach(el => { el.style.animationPlayState = 'paused'; observer.observe(el); });
 </script>
 </body>
 </html>
